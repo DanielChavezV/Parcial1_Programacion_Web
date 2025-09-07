@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard de Análisis de Datos – Proyecto Corte 1</title>
+  <meta name="viewport" content="width=900">
+  <link rel="stylesheet" href="Css/Styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+</head>
+<body>
+  <header>
+    <h1>Dashboard de Análisis de Datos</h1>
+    <p>Facultad de Ingeniería – Programación Web | <span class="badge">Corte 1</span></p>
+  </header>
+  <div class="container">
+    <div class="controls">
+      <label for="archivo">Sube tu archivo CSV o Excel:</label>
+      <input type="file" id="archivo" accept=".csv,.xlsx,.xls">
+      <span style="color:#1976d2;font-weight:500;">Elige el archivo y observa los gráficos.</span>
+    </div>
+    <div class="dashboard">
+      <div>
+        <div class="card">
+          <h2>Datos normalizados</h2>
+          <div style="overflow-x:auto;">
+            <table id="tabla-normalizados"></table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Binning 0.1 <span class="badge">10 rangos</span></h2>
+          <div style="overflow-x:auto;">
+            <table id="tabla-binning01"></table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Binning 0.05 <span class="badge">20 rangos</span></h2>
+          <div style="overflow-x:auto;">
+            <table id="tabla-binning005"></table>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="chart-container">
+          <h2>Gráfico: Y normalizado</h2>
+          <canvas id="grafico-normalizado" width="500" height="220"></canvas>
+        </div>
+        <div class="chart-container">
+          <h2>Gráfico: Binning 0.1</h2>
+          <canvas id="grafico-binning01" width="500" height="220"></canvas>
+        </div>
+        <div class="chart-container">
+          <h2>Gráfico: Binning 0.05</h2>
+          <canvas id="grafico-binning005" width="500" height="220"></canvas>
+        </div>
+        <div class="chart-container">
+          <h2>Gráfico Combinado</h2>
+          <canvas id="grafico-combinado" width="500" height="260"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      Universidad Libre – Cali | <b>Programación Web</b> | <span style="color:#00bcd4;">Daniel Steven Chavez Valdes</span>
+    </div>
+  </div>
+  <script src="App/Main.js"></script>
+</body>
+</html>
